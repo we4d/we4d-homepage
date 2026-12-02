@@ -265,6 +265,9 @@ button.pip:hover{filter:brightness(.94)}
 .donechk.on{border-color:var(--violet); background:var(--lilac-soft); color:var(--violet)}
 .statusline{display:block; font-size:12px; color:var(--violet); margin-top:2px}
 .subjchips{display:flex; flex-wrap:wrap; gap:6px; margin-top:7px}
+.monthnav{display:flex; align-items:center; justify-content:center; gap:14px; margin:18px 0 -4px}
+.monthnav strong{font-size:17px; min-width:150px; text-align:center}
+.monthnav .btn{padding:6px 12px}
 .subjchip{border:1px solid var(--line); background:var(--surface); color:var(--ink-2); border-radius:999px; padding:4px 12px; font-size:12.5px; font-weight:600}
 .subjchip:hover{border-color:var(--lilac)}
 .subjchip.wip{background:var(--lilac-soft); border-color:var(--lilac); color:var(--violet)}
@@ -682,7 +685,15 @@ function renderDoc(ac, r){
 }
 
 /* ---------- 화면 ---------- */
-function monthLabel(){ var n=new Date(); return (n.getMonth()+1)+"월"; }
+// 보고 있는 달 (홈 위쪽 ◀ ▶로 바꿈). 기기마다 마지막으로 고른 달을 기억함
+var LS_MONTH = "weford.month.v1";
+function selYM(){
+  if(!state.ym){ var n = new Date(); state.ym = {y:n.getFullYear(), m:n.getMonth()+1};
+    try{ var v = JSON.parse(localStorage.getItem(LS_MONTH)||"null"); if(v && v.y && v.m) state.ym = v; }catch(e){} }
+  return state.ym;
+}
+function setYM(y, m){ if(m < 1){ m = 12; y--; } if(m > 12){ m = 1; y++; } state.ym = {y:y, m:m}; try{ localStorage.setItem(LS_MONTH, JSON.stringify(state.ym)); }catch(e){} }
+function monthLabel(){ return selYM().m+"월"; }
 
 function renderHome(){
   function sRow(s){   // 학생 한 줄: 이름 · 과목 버튼(색으로 진행 상황) · 작성/완료 버튼
@@ -722,21 +733,24 @@ function renderHome(){
       + (right ? '' : '<span class="statusline">'+progressText(r)+'</span>')+'</span>'
       + (right ? '<span class="pct">'+right+'</span>' : '')+'</button>';
   }
-  // 작성 중 = 과목을 정한 학생 중 이번 달 리포트가 아직 다 안 끝난 학생 전부 (리포트가 아직 없어도 들어감)
-  //          + 학생과 연결 안 된, 또는 지난달에 끝내지 못한 리포트
-  var doneR = reports.filter(isDone);
+  // 보고 있는 달(◀ ▶)만 보여줌. 작성 중 = 과목을 정한 학생 중 그 달 리포트가 아직 다 안 끝난 학생 전부 (리포트가 없어도 들어감)
+  //          + 그 달 리포트 중 학생과 연결 안 된 것. 모두 가나다순
+  var ym = selYM(), inMonth = function(r){ return +r.y === ym.y && +r.m === ym.m; };
+  var ko = function(a, b){ return String(a||"").localeCompare(String(b||""), "ko"); };
+  var byStu = function(a, b){ return ko(a.name, b.name); }, byRep = function(a, b){ return ko(a.student.name, b.student.name); };
+  var doneR = reports.filter(function(r){ return inMonth(r) && isDone(r); }).sort(byRep);
   var curIds = {};
   var wipS = students.filter(function(s){
     if(!(s.subjects||[]).length) return false;
     var cur = thisMonthReport(s); if(cur) curIds[cur.id] = 1;
     return !(cur && isDone(cur));
-  });
-  var wipR = reports.filter(function(r){ return !isDone(r) && !curIds[r.id] && (started(r) || !pick(students, r.sid)); });
+  }).sort(byStu);
+  var wipR = reports.filter(function(r){ return inMonth(r) && !isDone(r) && !curIds[r.id] && (started(r) || !pick(students, r.sid)); }).sort(byRep);
   var list = doneR.map(function(r){ return rowFor(r, attStats(r).rate+'%'); }).join("");
   // 한 목록으로: 작성 중(과목 있는 학생 중 이번 달 미완료) / 과목 정하기 필요 / 작성한 리포트
   var wip = wipS.map(sRow).join("") + wipR.map(function(r){ return rowFor(r, ""); }).join("");
   var wipCount = wipS.length + wipR.length;
-  var noSub = students.filter(function(s){ return !(s.subjects||[]).length; });
+  var noSub = students.filter(function(s){ return !(s.subjects||[]).length; }).sort(byStu);
   var noSubHtml = noSub.map(sRow).join("");
 
   document.getElementById("app").innerHTML =
@@ -744,6 +758,11 @@ function renderHome(){
   +   '<h1>'+esc(academy.name)+' 월간 학습 리포트</h1>'
   +   '<p>한 달간의 출결과 실력을 정리해 학부모님께 보냅니다. 완성한 리포트는 링크 하나로 카카오톡에 전달되고, 학부모님은 가입이나 설치 없이 바로 열어보실 수 있습니다.</p>'
   +   accountStrip()
+  + '</div>'
+  + '<div class="monthnav">'
+  +   '<button type="button" class="btn" data-act="prevm" aria-label="이전 달">◀</button>'
+  +   '<strong>'+ym.y+'년 '+ym.m+'월 리포트</strong>'
+  +   '<button type="button" class="btn" data-act="nextm" aria-label="다음 달">▶</button>'
   + '</div>'
   + '<div class="section">'
   +   '<div class="section-head"><h2>작성 중</h2><span class="spacer"></span>'
@@ -847,6 +866,7 @@ function importOfficeAtt(only, attOnly){   // attOnly: 출석만 덮어쓰기(�
     var klass = {};
     Object.keys(data).forEach(function(nm){ klass[nm] = data[nm]._k || ""; delete data[nm]._k; });
     var ym = mm[1]+"-"+mm[2], y = +mm[1], m = +mm[2], n = 0, all = officeAtt();
+    if(!only) setYM(y, m);   // 가져온 달의 리포트를 바로 보여줌
     all[ym] = Object.assign(all[ym]||{}, data);
     try{ localStorage.setItem(LS_ATT, JSON.stringify(all)); }catch(e){}
     reports.forEach(function(r){
@@ -890,16 +910,16 @@ function importOfficeAtt(only, attOnly){   // attOnly: 출석만 덮어쓰기(�
 }
 
 function createReportFor(s){
-  var now = new Date();
+  var ym = selYM();   // 보고 있는 달의 리포트로 만듦
   var subs = (s && s.subjects) ? s.subjects.slice() : [];
   var r = {
     id:uid(),
     sid: s ? s.id : null,
     student:{name:s?(s.name||""):"", klass:s?(s.klass||""):""},
     teacher: "",   // 담당 트레이너는 만든 사람이 아니라 과목을 쓴 트레이너들(trainerNames)
-    y:now.getFullYear(), m:now.getMonth()+1,
+    y:ym.y, m:ym.m,
     greeting:greetingFor(s && s.name),
-    att: attFor(s && s.name, now.getFullYear(), now.getMonth()+1) || {},
+    att: attFor(s && s.name, ym.y, ym.m) || {},
     skills: subs.map(function(n){ return {id:uid(), name:n, level:3}; }),
     blocks: subs.map(function(n){ return {id:uid(), type:"lesson", title:n, text:""}; })
   };
@@ -943,7 +963,7 @@ function progressText(r){
 function stamp(o){ if(o) o.t = Date.now(); return o; }
 // 이번 달 리포트: 학생 id로 찾고, 없으면 이름으로 (지웠다 다시 가져온 학생도 같은 리포트로 이어지게 → 중복 리포트 방지)
 function thisMonthReport(s){
-  var n = new Date(), y = n.getFullYear(), m = n.getMonth()+1, nm = String(s.name||"").trim(), byName = null;
+  var y = selYM().y, m = selYM().m, nm = String(s.name||"").trim(), byName = null;   // 보고 있는 달
   for(var i=0;i<reports.length;i++){
     var r = reports[i]; if(+r.y!==y || +r.m!==m) continue;
     if(r.sid===s.id) return r;
@@ -992,8 +1012,7 @@ function openOrCreate(s, subj){
   var mine = thisMonthReport(s);
   if(mine) return refreshReport(mine).then(function(){ open(mine); });
   if(!cloudOn || !SB) return make();
-  var n = new Date();
-  SB.from("reports").select("*").eq("student_id", s.id).eq("year", n.getFullYear()).eq("month", n.getMonth()+1).limit(1)
+  SB.from("reports").select("*").eq("student_id", s.id).eq("year", selYM().y).eq("month", selYM().m).limit(1)
     .then(function(res){
       var row = res && res.data && res.data[0];
       if(row){ var r = rowToReport(row); reports.unshift(r); saveLocal(); open(r); }
@@ -1612,6 +1631,8 @@ document.addEventListener("click", function(ev){
     case "new": createReportFor(null); break;
     case "officeatt": importOfficeAtt(null); break;
     case "officeattall": importOfficeAtt(null, true); break;
+    case "prevm": setYM(selYM().y, selYM().m - 1); render(); break;
+    case "nextm": setYM(selYM().y, selYM().m + 1); render(); break;
     case "officeatt1": if(r) importOfficeAtt(r); break;
     case "newstudent": {
       var ns = {id:uid(), name:"", klass:"", subjects:[]};
