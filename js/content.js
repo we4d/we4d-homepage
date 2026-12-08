@@ -1,5 +1,5 @@
 /* ============================================================
-   WE4D 홈페이지 — 콘텐츠 설정 파일  (현장 편집에서 2026. 12. 3. 오후 7:30:43 저장)
+   WE4D 홈페이지 — 콘텐츠 설정 파일  (현장 편집에서 2026. 12. 8. 오후 3:06:10 저장)
    ============================================================ */
 
 const SITE = {
@@ -374,7 +374,7 @@ const INSTRUCTORS = [
     "kr": "이해아",
     "role": "TRAINER",
     "title": "DANCE TRAINER",
-    "photo": "assets/inst/lee-haea.jpg",
+    "photo": "assets/inst/kakaotalk_261208_150541.jpg",
     "q": "",
     "career": [
       "대형기획사 대형기획사K-POP 안무 제작팀 활동 <br>켄타 X 상균 'Love countdawn' 안무 작업 서브 디렉터<br>아일릿 '2024 MAMA'시안 댄서 참여 <br>세븐틴 ' 음악의 신' 퍼포먼스 비디오 댄서 참여<br>트레저 'Las night' 시안 댄서 참여<br>P1Harmony 'DUH!' 시안 댄서 참여<br>우아 'Pom Pom Pom 뮤직비디오 댄서 참여"
@@ -415,6 +415,30 @@ const INSTRUCTORS = [
     "role": "TRAINER",
     "title": "",
     "photo": "assets/inst/_t_.jpg",
+    "q": "",
+    "career": [],
+    "focus": "",
+    "portfolio": []
+  },
+  {
+    "cat": "dance",
+    "en": "NEW TRAINER",
+    "kr": "김태윤",
+    "role": "TRAINER",
+    "title": "",
+    "photo": "assets/inst/kakaotalk_261204_144505.jpg",
+    "q": "",
+    "career": [],
+    "focus": "",
+    "portfolio": []
+  },
+  {
+    "cat": "dance",
+    "en": "NEW TRAINER",
+    "kr": "김혜린",
+    "role": "TRAINER",
+    "title": "",
+    "photo": "assets/inst/img_2284.jpg",
     "q": "",
     "career": [],
     "focus": "",
