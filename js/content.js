@@ -1,5 +1,5 @@
 /* ============================================================
-   WE4D 홈페이지 — 콘텐츠 설정 파일  (현장 편집에서 2026. 12. 8. 오후 6:26:11 저장)
+   WE4D 홈페이지 — 콘텐츠 설정 파일  (현장 편집에서 2026. 12. 9. 오후 6:27:06 저장)
    ============================================================ */
 
 const SITE = {
@@ -357,18 +357,6 @@ const INSTRUCTORS = [
     "portfolio": []
   },
   {
-    "cat": "vocal",
-    "en": "NEW TRAINER",
-    "kr": "우시은",
-    "role": "TRAINER",
-    "title": "",
-    "photo": "assets/inst/_t_.jpg",
-    "q": "",
-    "career": [],
-    "focus": "",
-    "portfolio": []
-  },
-  {
     "cat": "dance",
     "en": "LEE HAE-A",
     "kr": "이해아",
@@ -397,32 +385,6 @@ const INSTRUCTORS = [
   {
     "cat": "dance",
     "en": "NEW TRAINER",
-    "kr": "이현주",
-    "role": "TRAINER",
-    "title": "",
-    "photo": "assets/inst/_t.jpg",
-    "q": "",
-    "career": [
-      "Mnet 스트릿댄스걸스파이터2 출연<br>한림연예예술고등학교 실용무용과 졸업<br>NCT Dream - Boogie Woogie M/V 출연<br>아일릿 2026 MMA, MAMA 백업 댄서"
-    ],
-    "focus": "",
-    "portfolio": []
-  },
-  {
-    "cat": "dance",
-    "en": "NEW TRAINER",
-    "kr": "장윤정",
-    "role": "TRAINER",
-    "title": "",
-    "photo": "assets/inst/_t_.jpg",
-    "q": "",
-    "career": [],
-    "focus": "",
-    "portfolio": []
-  },
-  {
-    "cat": "dance",
-    "en": "NEW TRAINER",
     "kr": "김태윤",
     "role": "TRAINER",
     "title": "",
@@ -439,6 +401,18 @@ const INSTRUCTORS = [
     "role": "TRAINER",
     "title": "",
     "photo": "assets/inst/img_2284.jpg",
+    "q": "",
+    "career": [],
+    "focus": "",
+    "portfolio": []
+  },
+  {
+    "cat": "dance",
+    "en": "NEW TRAINER",
+    "kr": "이현주",
+    "role": "TRAINER",
+    "title": "",
+    "photo": "assets/inst/_t.jpg",
     "q": "",
     "career": [],
     "focus": "",
