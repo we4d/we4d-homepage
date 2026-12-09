@@ -347,7 +347,10 @@
       file = await shrink(f, /\.png$/i.test(rel) ? 'image/png' : 'image/jpeg');
     } else {
       file = isVideo ? f : await shrink(f);
-      rel = (pickTarget.dir || 'assets/uploads') + '/' + file.name.replace(/[^\w.\-]+/g, '_').toLowerCase();
+      // 한글 파일 이름은 _t.jpg 처럼 똑같이 줄어들어, 나중에 올린 사진이 앞 선생님 사진을 덮어썼다 → 자리마다 겹치지 않는 이름
+      const ext = (file.name.match(/\.\w+$/) || [isVideo ? '.mp4' : '.jpg'])[0].toLowerCase();
+      const base = (pickTarget.path ? pickTarget.path.join('-') : file.name.replace(/\.\w+$/, '')).replace(/[^\w\-]+/g, '-').replace(/^-+|-+$/g, '').toLowerCase() || 'photo';
+      rel = (pickTarget.dir || 'assets/uploads') + '/' + base + '-' + Date.now().toString(36) + ext;
     }
     pending.set(rel, file);
     const url = URL.createObjectURL(file);
