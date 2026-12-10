@@ -1,5 +1,5 @@
 /* ============================================================
-   WE4D 홈페이지 — 콘텐츠 설정 파일  (현장 편집에서 2026. 12. 9. 오후 6:27:06 저장)
+   WE4D 홈페이지 — 콘텐츠 설정 파일  (현장 편집에서 2026. 12. 10. 오후 5:32:56 저장)
    ============================================================ */
 
 const SITE = {
@@ -351,6 +351,18 @@ const INSTRUCTORS = [
     "role": "TRAINER",
     "title": "보컬",
     "photo": "assets/inst/lee-eunji.jpg",
+    "q": "",
+    "career": [],
+    "focus": "",
+    "portfolio": []
+  },
+  {
+    "cat": "vocal",
+    "en": "NEW TRAINER",
+    "kr": "우시은",
+    "role": "TRAINER",
+    "title": "",
+    "photo": "assets/inst/instructors-4-photo-mxhaufan.jpg",
     "q": "",
     "career": [],
     "focus": "",
