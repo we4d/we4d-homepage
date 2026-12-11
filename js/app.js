@@ -367,13 +367,13 @@ $('#consultForm').addEventListener('submit', async e => {
   $('#doneMsg').textContent = msg;
   $('#doneLead').innerHTML = isMobile
     ? '아래 내용이 담긴 <b>문자 앱이 열립니다. \'보내기\'만 눌러 주세요.</b><br>문자 앱이 열리지 않으면 아래 버튼을 눌러 주세요.'
-    : (ACADEMY_EMAIL
-        ? '신청 내용이 정리되었습니다.<br><b>\'이메일로 보내기\'</b>를 누르면 메일 앱이 열립니다. 보내기만 눌러 주세요.'
-        : '신청 내용이 정리되었습니다.<br><b>\'내용 복사\'</b>를 누른 뒤 아래 번호로 문자를 보내거나 네이버 톡톡으로 보내 주시면 바로 확인합니다.');
+    : '신청 내용이 정리되었습니다.<br><b>\'네이버 톡톡으로 보내기\'</b>를 누르면 내용이 복사되고 톡톡 창이 열립니다. 붙여넣고 보내 주세요.';
   $('#doneSms').href = smsLink(msg);
   $('#doneSms').style.display = isMobile ? '' : 'none';
+  const copy = () => navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {});
+  const talk = $('#doneTalk'); if (talk) talk.onclick = copy;   // 톡톡 창에 바로 붙여넣을 수 있게 미리 복사
   const mail = $('#doneMail');
-  if (mail) { if (ACADEMY_EMAIL) { mail.href = mailLink(msg); mail.style.display = ''; mail.classList.toggle('btn-ink', !isMobile); mail.classList.toggle('btn-ghost', isMobile); } else mail.style.display = 'none'; }
+  if (mail) { if (ACADEMY_EMAIL) { mail.href = mailLink(msg); mail.style.display = ''; } else mail.style.display = 'none'; }
   $('#doneCopy').onclick = async () => { try { await navigator.clipboard.writeText(msg); $('#doneCopy').textContent = '복사됨 ✓'; } catch (_) {} };
   e.target.style.display = 'none'; done.classList.add('on'); window.scrollTo({ top: 0, behavior: 'smooth' });
   if (isMobile) setTimeout(() => { location.href = smsLink(msg); }, 400);   // 휴대폰: 문자 앱 자동 열기
