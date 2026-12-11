@@ -47,7 +47,7 @@ const SITE = {
   "tel": "02-473-9086",
   "telLink": "024739086",
   "telHref": "tel:024739086",
-  "notifyPhone": "01083617614",
+  "notifyPhone": "01046551540",
   "email": "we4d01@naver.com",
   "formEndpoint": "https://formsubmit.co/ajax/we4d01@naver.com",
   "formKey": "",
