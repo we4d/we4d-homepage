@@ -345,16 +345,7 @@ function formMessage(form) {
     fd.get('msg') ? `문의: ${fd.get('msg')}` : null
   ].filter(Boolean).join('\n');
 }
-/* 신청 즉시 자동 전송 — ① 메일(SITE.formEndpoint) ② 신청 목록(Supabase). 하나라도 성공하면 '접수 완료' */
-const SB_CONSULT = { url: 'https://zpcksmdjcxcptdlxslwz.supabase.co', key: 'sb_publishable_P8tAXBwa3jNNbLduZ8LRhA_LrK4Gt8-' };
-async function saveConsult(form) {   // 관리자 신청 목록에 쌓기
-  const fd = new FormData(form);
-  const p = { name: fd.get('name'), phone: fd.get('phone'), age: fd.get('age'), track: fd.get('track') || '', fields: fd.getAll('field').join(', '), time: fd.get('time') || '', msg: fd.get('msg') || '' };
-  try {
-    const r = await fetch(SB_CONSULT.url + '/rest/v1/rpc/consult_apply', { method: 'POST', headers: { apikey: SB_CONSULT.key, Authorization: 'Bearer ' + SB_CONSULT.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p }) });
-    return r.ok;
-  } catch (e) { console.warn('consult save error', e); return false; }
-}
+/* 신청 즉시 자동 전송 — 메일(SITE.formEndpoint) */
 async function mailForm(form) {   // 메일로 보내기 (전송 서비스 주소가 있을 때만)
   if (!(SITE.formEndpoint && /^https?:\/\//.test(SITE.formEndpoint))) return false;
   const fd = new FormData(form);
@@ -369,10 +360,7 @@ async function mailForm(form) {   // 메일로 보내기 (전송 서비스 주�
     return r.ok;
   } catch (e) { console.warn('form endpoint error', e); return false; }
 }
-async function sendForm(kind, form) {
-  const r = await Promise.all([mailForm(form), saveConsult(form)]);
-  return r.some(Boolean);
-}
+const sendForm = (kind, form) => mailForm(form);
 const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 function smsLink(text) {
   const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
@@ -391,7 +379,7 @@ $('#consultForm').addEventListener('submit', async e => {
   // 누르는 즉시(브라우저가 허용하는 동안) 내용을 복사하고 네이버 톡톡을 연다
   try { navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {}); } catch (_) {}
   const talkWin = SITE.naverTalk ? window.open(SITE.naverTalk, '_blank', 'noopener') : null;
-  sendForm('consult', e.target);   // 메일 · 신청 목록에도 같이 남긴다 (기다리지 않음)
+  sendForm('consult', e.target);   // 메일로도 같이 남긴다 (기다리지 않음)
   const done = $('#consultDone');
   $('#doneMsg').textContent = msg;
   $('#doneLead').innerHTML = talkWin

@@ -581,8 +581,17 @@ ul{margin:0;padding:0;list-style:none}
 .side .card:hover{transform:none}
 .side .card h3{font-size:15px;margin-bottom:10px}
 .side .contact{display:grid;gap:10px}
-.side .contact a{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid var(--line);font-weight:700;font-size:15px;transition:border-color .2s,background .2s}
+.side .contact a{display:grid;grid-template-columns:24px 1fr auto;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;border:1px solid var(--line);font-weight:700;font-size:15px;transition:border-color .2s,background .2s}
 .side .contact a:hover{border-color:var(--violet);background:var(--card2)}
+.side .contact a svg{width:24px;height:24px;display:block}
+/* 서비스별 로고 색 */
+.side .contact a.c-talk,.side .contact a.c-book{border-color:rgba(3,199,90,.35)}
+.side .contact a.c-talk:hover,.side .contact a.c-book:hover{border-color:#03C75A;background:rgba(3,199,90,.08)}
+.side .contact a.c-insta{border-color:rgba(214,41,118,.35)}
+.side .contact a.c-insta:hover{border-color:#D62976;background:rgba(214,41,118,.08)}
+/* 신청 완료 화면의 네이버 톡톡 버튼 */
+#doneTalk{background:#03C75A;border-color:#03C75A;color:#fff}
+#doneTalk:hover{background:#02B351;border-color:#02B351}
 .side .contact a span{font-family:var(--mono);font-size:11px;color:var(--mute);font-weight:400;letter-spacing:.06em}
 .faq details{border-bottom:1px solid var(--line);padding:12px 0}
 .faq summary{cursor:pointer;font-weight:700;font-size:14.5px;list-style:none;display:flex;justify-content:space-between;gap:10px}
