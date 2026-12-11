@@ -351,9 +351,6 @@ async function sendForm(kind, form) {
   }
   return true;
 }
-/* 이메일 주소 (SITE.email 또는 formEndpoint 에 적힌 이메일) → '이메일로 보내기' 버튼 */
-const ACADEMY_EMAIL = (SITE.email && SITE.email.includes('@')) ? SITE.email : (SITE.formEndpoint && /^[^@\s]+@[^@\s]+$/.test(SITE.formEndpoint) ? SITE.formEndpoint : '');
-function mailLink(text) { return `mailto:${ACADEMY_EMAIL}?subject=${encodeURIComponent('[WE4D 상담 신청] ' + (text.match(/이름: (.*)/) || ['', ''])[1])}&body=${encodeURIComponent(text)}`; }
 const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 function smsLink(text) {
   const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
@@ -379,9 +376,6 @@ $('#consultForm').addEventListener('submit', async e => {
   $('#doneSms').style.display = isMobile ? '' : 'none';
   const copy = () => navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {});
   const talk = $('#doneTalk'); if (talk) talk.onclick = copy;   // 톡톡 창에 바로 붙여넣을 수 있게 미리 복사
-  const mail = $('#doneMail');
-  if (mail) { if (ACADEMY_EMAIL) { mail.href = mailLink(msg); mail.style.display = ''; } else mail.style.display = 'none'; }
-  $('#doneCopy').onclick = async () => { try { await navigator.clipboard.writeText(msg); $('#doneCopy').textContent = '복사됨 ✓'; } catch (_) {} };
   e.target.style.display = 'none'; done.classList.add('on'); window.scrollTo({ top: 0, behavior: 'smooth' });
   if (isMobile) setTimeout(() => { location.href = smsLink(msg); }, 400);   // 휴대폰: 문자 앱 자동 열기
 });
