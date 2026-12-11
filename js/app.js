@@ -353,7 +353,7 @@ async function mailForm(form) {   // 메일로 보내기 (전송 서비스 주�
   fd.append('subject', title); fd.append('_subject', title);   // 서비스마다 제목 항목 이름이 다르다
   fd.append('_template', 'table');
   if (SITE.formKey) fd.append('access_key', SITE.formKey);   // 키가 필요한 서비스일 때만
-  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 8000);   // 응답이 없으면 8초에 포기 (화면이 멈추지 않게)
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 15000);   // 응답이 없으면 15초에 포기 (화면이 멈추지 않게)
   try {
     const r = await fetch(SITE.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ctrl.signal });
     const j = await r.json().catch(() => null);   // 200 으로 오면서 success:false 인 경우가 있다 (미승인 등)
