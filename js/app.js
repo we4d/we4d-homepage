@@ -315,16 +315,17 @@ document.addEventListener('click', e => { if (e.target.closest('[data-close]')) 
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
 
 /* 폼 유효성 검사 */
+/* 빠진 항목을 빨갛게 표시하고, 그 첫 번째 칸을 돌려준다 (다 채웠으면 null) */
 function validate(form) {
-  let ok = true;
+  let first = null;
   $$('[required]', form).forEach(el => {
-    let bad = false;
-    if (el.type === 'radio') { bad = !form.querySelector(`[name="${el.name}"]:checked`); const wrap = el.closest('.opts'); wrap.style.outline = bad ? '2px solid #EF4444' : ''; wrap.style.outlineOffset = '4px'; wrap.style.borderRadius = '999px'; }
-    else if (el.type === 'checkbox') { bad = !el.checked; el.closest('label').style.color = bad ? '#EF4444' : ''; }
+    let bad = false, mark = el;
+    if (el.type === 'radio') { bad = !form.querySelector(`[name="${el.name}"]:checked`); const wrap = el.closest('.opts'); mark = wrap; wrap.style.outline = bad ? '2px solid #EF4444' : ''; wrap.style.outlineOffset = '4px'; wrap.style.borderRadius = '999px'; }
+    else if (el.type === 'checkbox') { bad = !el.checked; mark = el.closest('label'); mark.style.color = bad ? '#EF4444' : ''; }
     else { bad = !el.value.trim() || (el.type === 'url' && !/^https?:\/\//.test(el.value)); el.style.borderColor = bad ? '#EF4444' : ''; }
-    if (bad) ok = false;
+    if (bad && !first) first = mark;
   });
-  return ok;
+  return first;
 }
 /* 상담 신청 → 문자(SMS)로 원장 휴대폰에 전달 + (설정 시) 이메일 전송
    · 휴대폰에서 신청하면 문자 앱이 신청 내용이 채워진 채로 열립니다 → '보내기'만 누르면 됨
@@ -360,7 +361,13 @@ function smsLink(text) {
 }
 $('#consultForm').addEventListener('submit', async e => {
   e.preventDefault();
-  if (!validate(e.target)) { e.target.querySelector('[style*="EF4444"]')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  const miss = validate(e.target);
+  if (miss) {   // 빠진 칸이 화면 위쪽이면 아무 일도 안 일어난 것처럼 보인다 → 안내를 띄우고 그 칸으로 데려간다
+    const warn = $('#consultWarn'); if (warn) { warn.style.display = ''; clearTimeout(warn._t); warn._t = setTimeout(() => { warn.style.display = 'none'; }, 6000); }
+    miss.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    (miss.matches('input,select,textarea') ? miss : miss.querySelector('input,select,textarea'))?.focus({ preventScroll: true });
+    return;
+  }
   const msg = formMessage(e.target);
   await sendForm('consult', e.target);
   const done = $('#consultDone');
