@@ -382,9 +382,10 @@ $('#consultForm').addEventListener('submit', async e => {
   sendForm('consult', e.target);   // 메일로도 같이 남긴다 (기다리지 않음)
   const done = $('#consultDone');
   $('#doneMsg').textContent = msg;
+  const steps = '<span class="done-steps"><b>① 톡톡 대화창을 꾹 눌러 \'붙여넣기\'</b> <span class="pc-only">(PC는 Ctrl+V)</span><br><b>② \'보내기\'를 눌러 주세요</b></span>';
   $('#doneLead').innerHTML = talkWin
-    ? '<b>네이버 톡톡 창이 열렸습니다.</b><br>대화창에 <b>붙여넣기</b> 후 보내 주시면 바로 확인합니다.'
-    : '<b>아래 \'네이버 톡톡으로 보내기\'</b>를 눌러 주세요.<br>신청 내용은 이미 복사되어 있습니다 — 대화창에 붙여넣고 보내 주세요.';
+    ? '신청 내용이 <b>복사되었습니다.</b> 네이버 톡톡 창이 열렸습니다.<br>' + steps
+    : '신청 내용이 <b>복사되었습니다.</b> 아래 <b>\'네이버 톡톡으로 보내기\'</b>를 눌러 주세요.<br>' + steps;
   $('#doneSms').href = smsLink(msg);
   $('#doneSms').style.display = isMobile ? '' : 'none';
   const talk = $('#doneTalk');
