@@ -49,7 +49,7 @@ const SITE = {
   "telHref": "tel:024739086",
   "notifyPhone": "01083617614",
   "email": "we4d01@naver.com",
-  "formEndpoint": "",
+  "formEndpoint": "https://formsubmit.co/ajax/we4d01@naver.com",
   "formKey": "",
   "naverTalk": "https://talk.naver.com/w0ehy76",
   "naverTalkName": "네이버 톡톡으로 문의",

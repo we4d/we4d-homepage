@@ -357,10 +357,17 @@ async function saveConsult(form) {   // 관리자 신청 목록에 쌓기
 }
 async function mailForm(form) {   // 메일로 보내기 (전송 서비스 주소가 있을 때만)
   if (!(SITE.formEndpoint && /^https?:\/\//.test(SITE.formEndpoint))) return false;
-  const fd = new FormData(form); fd.append('subject', '[WE4D 상담 신청] ' + (fd.get('name') || ''));
-  if (SITE.formKey) fd.append('access_key', SITE.formKey);   // Web3Forms 등 키가 필요한 서비스
-  try { const r = await fetch(SITE.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }); return r.ok; }
-  catch (e) { console.warn('form endpoint error', e); return false; }
+  const fd = new FormData(form);
+  const title = '[WE4D 상담 신청] ' + (fd.get('name') || '');
+  fd.append('subject', title); fd.append('_subject', title);   // 서비스마다 제목 항목 이름이 다르다
+  fd.append('_template', 'table');
+  if (SITE.formKey) fd.append('access_key', SITE.formKey);   // 키가 필요한 서비스일 때만
+  try {
+    const r = await fetch(SITE.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+    const j = await r.json().catch(() => null);   // 200 으로 오면서 success:false 인 경우가 있다 (미승인 등)
+    if (j && !/^(true)$/i.test(String(j.success))) { console.warn('form endpoint:', j.message); return false; }
+    return r.ok;
+  } catch (e) { console.warn('form endpoint error', e); return false; }
 }
 async function sendForm(kind, form) {
   const r = await Promise.all([mailForm(form), saveConsult(form)]);
