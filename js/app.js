@@ -345,11 +345,26 @@ function formMessage(form) {
     fd.get('msg') ? `문의: ${fd.get('msg')}` : null
   ].filter(Boolean).join('\n');
 }
+/* 신청 즉시 자동 전송 — ① 메일(SITE.formEndpoint) ② 신청 목록(Supabase). 하나라도 성공하면 '접수 완료' */
+const SB_CONSULT = { url: 'https://zpcksmdjcxcptdlxslwz.supabase.co', key: 'sb_publishable_P8tAXBwa3jNNbLduZ8LRhA_LrK4Gt8-' };
+async function saveConsult(form) {   // 관리자 신청 목록에 쌓기
+  const fd = new FormData(form);
+  const p = { name: fd.get('name'), phone: fd.get('phone'), age: fd.get('age'), track: fd.get('track') || '', fields: fd.getAll('field').join(', '), time: fd.get('time') || '', msg: fd.get('msg') || '' };
+  try {
+    const r = await fetch(SB_CONSULT.url + '/rest/v1/rpc/consult_apply', { method: 'POST', headers: { apikey: SB_CONSULT.key, Authorization: 'Bearer ' + SB_CONSULT.key, 'Content-Type': 'application/json' }, body: JSON.stringify({ p }) });
+    return r.ok;
+  } catch (e) { console.warn('consult save error', e); return false; }
+}
+async function mailForm(form) {   // 메일로 보내기 (전송 서비스 주소가 있을 때만)
+  if (!(SITE.formEndpoint && /^https?:\/\//.test(SITE.formEndpoint))) return false;
+  const fd = new FormData(form); fd.append('subject', '[WE4D 상담 신청] ' + (fd.get('name') || ''));
+  if (SITE.formKey) fd.append('access_key', SITE.formKey);   // Web3Forms 등 키가 필요한 서비스
+  try { const r = await fetch(SITE.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }); return r.ok; }
+  catch (e) { console.warn('form endpoint error', e); return false; }
+}
 async function sendForm(kind, form) {
-  if (SITE.formEndpoint && /^https?:\/\//.test(SITE.formEndpoint)) {   // 전송 서비스(Formspree 등) 주소일 때만
-    try { await fetch(SITE.formEndpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }); } catch (e) { console.warn('form endpoint error', e); }
-  }
-  return true;
+  const r = await Promise.all([mailForm(form), saveConsult(form)]);
+  return r.some(Boolean);
 }
 const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
 function smsLink(text) {
@@ -366,16 +381,19 @@ $('#consultForm').addEventListener('submit', async e => {
     return;
   }
   const msg = formMessage(e.target);
-  await sendForm('consult', e.target);
+  const sent = await sendForm('consult', e.target);   // 메일 · 신청 목록으로 바로 전송됐는지
   const done = $('#consultDone');
   $('#doneMsg').textContent = msg;
-  $('#doneLead').innerHTML = isMobile
-    ? '아래 내용이 담긴 <b>문자 앱이 열립니다. \'보내기\'만 눌러 주세요.</b><br>문자 앱이 열리지 않으면 아래 버튼을 눌러 주세요.'
-    : '신청 내용이 정리되었습니다.<br><b>\'네이버 톡톡으로 보내기\'</b>를 누르면 내용이 복사되고 톡톡 창이 열립니다. 붙여넣고 보내 주세요.';
+  $('#doneLead').innerHTML = sent
+    ? '<b>신청이 접수되었습니다.</b><br>영업일 기준 24시간 내 담당 트레이너가 연락드립니다.'
+    : (isMobile
+        ? '아래 내용이 담긴 <b>문자 앱이 열립니다. \'보내기\'만 눌러 주세요.</b><br>문자 앱이 열리지 않으면 아래 버튼을 눌러 주세요.'
+        : '신청 내용이 정리되었습니다.<br><b>\'네이버 톡톡으로 보내기\'</b>를 누르면 내용이 복사되고 톡톡 창이 열립니다. 붙여넣고 보내 주세요.');
   $('#doneSms').href = smsLink(msg);
   $('#doneSms').style.display = isMobile ? '' : 'none';
-  const copy = () => navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {});
-  const talk = $('#doneTalk'); if (talk) talk.onclick = copy;   // 톡톡 창에 바로 붙여넣을 수 있게 미리 복사
+  // 자동 전송이 켜져 있으면 톡톡 버튼은 숨긴다 (아직 안 켜졌을 때 PC 신청이 사라지지 않도록 남겨 둔 길)
+  const talk = $('#doneTalk');
+  if (talk) { talk.style.display = (sent || isMobile) ? 'none' : ''; talk.onclick = () => navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {}); }
   e.target.style.display = 'none'; done.classList.add('on'); window.scrollTo({ top: 0, behavior: 'smooth' });
   if (isMobile) setTimeout(() => { location.href = smsLink(msg); }, 400);   // 휴대폰: 문자 앱 자동 열기
 });

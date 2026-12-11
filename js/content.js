@@ -50,6 +50,7 @@ const SITE = {
   "notifyPhone": "01083617614",
   "email": "we4d01@naver.com",
   "formEndpoint": "",
+  "formKey": "",
   "naverTalk": "https://talk.naver.com/w0ehy76",
   "naverTalkName": "네이버 톡톡으로 문의",
   "naverBooking": "https://booking.naver.com/booking/6/bizes/854918",
