@@ -388,21 +388,20 @@ $('#consultForm').addEventListener('submit', async e => {
     return;
   }
   const msg = formMessage(e.target);
-  const sent = await sendForm('consult', e.target);   // 메일 · 신청 목록으로 바로 전송됐는지
+  // 누르는 즉시(브라우저가 허용하는 동안) 내용을 복사하고 네이버 톡톡을 연다
+  try { navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {}); } catch (_) {}
+  const talkWin = SITE.naverTalk ? window.open(SITE.naverTalk, '_blank', 'noopener') : null;
+  sendForm('consult', e.target);   // 메일 · 신청 목록에도 같이 남긴다 (기다리지 않음)
   const done = $('#consultDone');
   $('#doneMsg').textContent = msg;
-  $('#doneLead').innerHTML = sent
-    ? '<b>신청이 접수되었습니다.</b><br>영업일 기준 24시간 내 담당 트레이너가 연락드립니다.'
-    : (isMobile
-        ? '아래 내용이 담긴 <b>문자 앱이 열립니다. \'보내기\'만 눌러 주세요.</b><br>문자 앱이 열리지 않으면 아래 버튼을 눌러 주세요.'
-        : '신청 내용이 정리되었습니다.<br><b>\'네이버 톡톡으로 보내기\'</b>를 누르면 내용이 복사되고 톡톡 창이 열립니다. 붙여넣고 보내 주세요.');
+  $('#doneLead').innerHTML = talkWin
+    ? '<b>네이버 톡톡 창이 열렸습니다.</b><br>대화창에 <b>붙여넣기</b> 후 보내 주시면 바로 확인합니다.'
+    : '<b>아래 \'네이버 톡톡으로 보내기\'</b>를 눌러 주세요.<br>신청 내용은 이미 복사되어 있습니다 — 대화창에 붙여넣고 보내 주세요.';
   $('#doneSms').href = smsLink(msg);
   $('#doneSms').style.display = isMobile ? '' : 'none';
-  // 자동 전송이 켜져 있으면 톡톡 버튼은 숨긴다 (아직 안 켜졌을 때 PC 신청이 사라지지 않도록 남겨 둔 길)
   const talk = $('#doneTalk');
-  if (talk) { talk.style.display = (sent || isMobile) ? 'none' : ''; talk.onclick = () => navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {}); }
+  if (talk) { talk.style.display = talkWin ? 'none' : ''; talk.onclick = () => navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {}); }
   e.target.style.display = 'none'; done.classList.add('on'); window.scrollTo({ top: 0, behavior: 'smooth' });
-  if (isMobile) setTimeout(() => { location.href = smsLink(msg); }, 400);   // 휴대폰: 문자 앱 자동 열기
 });
 /* 플로팅 배너 */
 $('#bubbleX').onclick = () => $('#bubble').remove();
