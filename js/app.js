@@ -353,19 +353,16 @@ async function mailForm(form) {   // 메일로 보내기 (전송 서비스 주�
   fd.append('subject', title); fd.append('_subject', title);   // 서비스마다 제목 항목 이름이 다르다
   fd.append('_template', 'table');
   if (SITE.formKey) fd.append('access_key', SITE.formKey);   // 키가 필요한 서비스일 때만
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 8000);   // 응답이 없으면 8초에 포기 (화면이 멈추지 않게)
   try {
-    const r = await fetch(SITE.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' } });
+    const r = await fetch(SITE.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ctrl.signal });
     const j = await r.json().catch(() => null);   // 200 으로 오면서 success:false 인 경우가 있다 (미승인 등)
     if (j && !/^(true)$/i.test(String(j.success))) { console.warn('form endpoint:', j.message); return false; }
     return r.ok;
   } catch (e) { console.warn('form endpoint error', e); return false; }
+  finally { clearTimeout(t); }
 }
 const sendForm = (kind, form) => mailForm(form);
-const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-function smsLink(text) {
-  const sep = /iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?';
-  return `sms:${SITE.notifyPhone}${sep}body=${encodeURIComponent(text)}`;
-}
 $('#consultForm').addEventListener('submit', async e => {
   e.preventDefault();
   const miss = validate(e.target);
@@ -377,16 +374,19 @@ $('#consultForm').addEventListener('submit', async e => {
   }
   const msg = formMessage(e.target);
   const copy = () => { try { navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {}); } catch (_) {} };
-  copy();   // 누르는 즉시 복사 (브라우저가 허용하는 순간)
-  sendForm('consult', e.target);   // 메일로도 같이 남긴다 (기다리지 않음)
-  const done = $('#consultDone');
-  $('#doneLead').innerHTML = '<span class="done-steps"><b>① 아래 \'네이버 톡톡으로 보내기\'</b>를 눌러 주세요<br>'
-    + '<b>② 톡톡 대화창을 눌러 \'붙여넣기\'</b> <span class="pc-only">(PC는 Ctrl+V)</span><br>'
-    + '<b>③ \'보내기\'</b>를 눌러 주세요</span>';
-  $('#doneSms').href = smsLink(msg);
-  $('#doneSms').style.display = isMobile ? '' : 'none';
+  copy();   // 전송이 실패했을 때를 대비해 미리 복사해 둔다
+  const done = $('#consultDone'), btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.style.opacity = '.6';
+  let sent = false;
+  try { sent = await sendForm('consult', e.target); }
+  finally { btn.disabled = false; btn.style.opacity = ''; }   // 무슨 일이 있어도 버튼은 다시 살린다
+  $('#doneLead').innerHTML = sent
+    ? '<b>신청이 접수되었습니다.</b><br>영업일 기준 24시간 내 담당 트레이너가 연락드립니다.'
+    : '<span class="done-steps">전송이 잠시 안 되고 있습니다. 신청 내용은 <b>복사해 두었습니다.</b><br>'
+      + '<b>① 아래 \'네이버 톡톡으로 보내기\'</b> → <b>② 대화창에 붙여넣기</b> → <b>③ 보내기</b></span>';
   const talk = $('#doneTalk');
-  if (talk) { talk.style.display = ''; talk.onclick = copy; }   // 눌릴 때 한 번 더 복사
+  if (talk) { talk.style.display = sent ? 'none' : ''; talk.onclick = copy; }
+  const hint = $('#doneHint'); if (hint) hint.style.display = sent ? '' : 'none';
   e.target.style.display = 'none'; done.classList.add('on'); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 /* 플로팅 배너 */
