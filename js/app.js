@@ -376,20 +376,17 @@ $('#consultForm').addEventListener('submit', async e => {
     return;
   }
   const msg = formMessage(e.target);
-  // 누르는 즉시(브라우저가 허용하는 동안) 내용을 복사하고 네이버 톡톡을 연다
-  try { navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {}); } catch (_) {}
-  const talkWin = SITE.naverTalk ? window.open(SITE.naverTalk, '_blank', 'noopener') : null;
+  const copy = () => { try { navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {}); } catch (_) {} };
+  copy();   // 누르는 즉시 복사 (브라우저가 허용하는 순간)
   sendForm('consult', e.target);   // 메일로도 같이 남긴다 (기다리지 않음)
   const done = $('#consultDone');
-  $('#doneMsg').textContent = msg;
-  const steps = '<span class="done-steps"><b>① 톡톡 대화창을 꾹 눌러 \'붙여넣기\'</b> <span class="pc-only">(PC는 Ctrl+V)</span><br><b>② \'보내기\'를 눌러 주세요</b></span>';
-  $('#doneLead').innerHTML = talkWin
-    ? '신청 내용이 <b>복사되었습니다.</b> 네이버 톡톡 창이 열렸습니다.<br>' + steps
-    : '신청 내용이 <b>복사되었습니다.</b> 아래 <b>\'네이버 톡톡으로 보내기\'</b>를 눌러 주세요.<br>' + steps;
+  $('#doneLead').innerHTML = '<span class="done-steps"><b>① 아래 \'네이버 톡톡으로 보내기\'</b>를 눌러 주세요<br>'
+    + '<b>② 톡톡 대화창을 눌러 \'붙여넣기\'</b> <span class="pc-only">(PC는 Ctrl+V)</span><br>'
+    + '<b>③ \'보내기\'</b>를 눌러 주세요</span>';
   $('#doneSms').href = smsLink(msg);
   $('#doneSms').style.display = isMobile ? '' : 'none';
   const talk = $('#doneTalk');
-  if (talk) { talk.style.display = talkWin ? 'none' : ''; talk.onclick = () => navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {}); }
+  if (talk) { talk.style.display = ''; talk.onclick = copy; }   // 눌릴 때 한 번 더 복사
   e.target.style.display = 'none'; done.classList.add('on'); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 /* 플로팅 배너 */
