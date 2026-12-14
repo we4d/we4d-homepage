@@ -908,8 +908,10 @@ function importOfficeAtt(only, attOnly){   // attOnly: 출석 덮어쓰기. 명�
     else if(attOnly) toast(m+"월 출석을 최신으로 덮어썼습니다 · 리포트 "+(n+madeR)+"건"+(madeS ? " · 새 학생 "+madeS+"명 등록" : ""));
     else toast(m+"월 출석을 가져왔습니다"+(n ? " · 리포트 "+n+"건에 반영" : "")+(madeR ? " · 리포트 "+madeR+"건 준비" : "")+(madeS ? " · 학생 "+madeS+"명 등록" : ""));
   }
-  if(navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(function(t){ go(/^WE4D출석/.test(String(t).trim()) ? t : ask()); }, function(){ go(ask()); });
-  else go(ask());
+  // 가져오기 직전에 서버의 최신 리포트를 다시 받아서 적용 → 선생님들이 방금 쓴 인사말·내용을 옛날 것으로 덮지 않음 (바뀌는 건 출석뿐)
+  function run(t){ (cloudOn && SB ? pullAll().catch(function(){}) : Promise.resolve()).then(function(){ if(only) reports.forEach(function(x){ if(x.id === only.id) only = x; }); go(t); }); }
+  if(navigator.clipboard && navigator.clipboard.readText) navigator.clipboard.readText().then(function(t){ run(/^WE4D출석/.test(String(t).trim()) ? t : ask()); }, function(){ run(ask()); });
+  else run(ask());
 }
 
 function createReportFor(s){
