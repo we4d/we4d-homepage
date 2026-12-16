@@ -232,6 +232,10 @@ const I18N = {
   "분기 쇼케이스 참여 (선택)": ["Quarterly showcase (optional)", "季度展演（可选）", "四半期ショーケース参加（任意）"],
   "포지션 변경 시 수강료 이월": ["Tuition carries over when changing positions", "更换方向时学费可结转", "ポジション変更時に受講料を繰越"],
   "무료 레벨 테스트 후 포지션과 담당 트레이너를 배정해 드립니다.": ["After a free level test we assign a position and trainer.", "免费等级测试后，为您推荐方向和导师。", "無料レベルテストの後、ポジションと担当トレーナーをご提案します。"],
+  "포지션·과목·횟수에 따라 달라 상담 시 안내드립니다.": ["It depends on position, subject and frequency — we'll explain during your consultation.", "根据方向、科目和次数而不同，咨询时为您说明。", "ポジション・科目・回数によって異なるため、相談時にご案内します。"],
+  "상담 신청서를 남겨 주시면 평균 10분 안에 답해 드립니다. 목표에 맞는 포지션과 수업을 추천해 드려요.": ["Leave a request and we reply in about 10 minutes on average. We'll recommend a position and lessons that fit your goal.", "留下咨询申请，我们平均10分钟内回复，并推荐适合您目标的方向和课程。", "相談申込書を残していただくと、平均10分でお返事します。目標に合うポジションとレッスンをご提案します。"],
+  "아래 버튼으로 상담을 신청하면 평균 10분 안에 답해 드립니다.": ["Apply below and we reply in about 10 minutes on average.", "点击下方按钮申请，我们平均10分钟内回复。", "下のボタンから申し込むと、平均10分でお返事します。"],
+  "평균 10분 안에 답해 드립니다.": ["We reply in about 10 minutes on average.", "我们平均10分钟内回复。", "平均10分でお返事します。"],
   "맞춤 수업 추천받기": ["Get a lesson recommendation", "获取课程推荐", "最適なレッスンを提案してもらう"],
 
   /* 행사 안내 */
@@ -306,7 +310,7 @@ const I18N = {
   "랩": ["Rap", "说唱", "ラップ"],
   "문의 내용": ["Message", "咨询内容", "お問い合わせ内容"],
   "영상 링크(유튜브/드라이브)를 함께 남기면 사전 피드백을 드려요.": ["Include a video link (YouTube/Drive) for advance feedback.", "附上视频链接（YouTube/云盘）可获得预先反馈。", "動画リンク（YouTube/ドライブ）を添えると事前フィードバックをお送りします。"],
-  "개인정보 수집·이용에 동의합니다. 수집 항목(이름, 연락처, 문의 내용)은 상담 목적으로만 사용되며 상담 완료 후 6개월 내 파기됩니다.": ["I agree to the collection and use of personal information. Collected items (name, phone, message) are used only for consultation and deleted within 6 months after completion.", "我同意收集和使用个人信息。所收集项目（姓名、联系方式、咨询内容）仅用于咨询，咨询结束后6个月内销毁。", "個人情報の収集・利用に同意します。収集項目（お名前、連絡先、お問い合わせ内容）は相談目的のみに使用し、相談完了後6か月以内に破棄します。"],
+  "개인정보 수집·이용에 동의합니다. 수집 항목(이름, 연락처, 연령대, 관심 포지션, 문의 내용)은 상담 목적으로만 사용되며 상담 완료 후 6개월 내 파기됩니다.": ["I agree to the collection and use of personal information. Collected items (name, phone, message) are used only for consultation and deleted within 6 months after completion.", "我同意收集和使用个人信息。所收集项目（姓名、联系方式、咨询内容）仅用于咨询，咨询结束后6个月内销毁。", "個人情報の収集・利用に同意します。収集項目（お名前、連絡先、お問い合わせ内容）は相談目的のみに使用し、相談完了後6か月以内に破棄します。"],
   "상담 신청하기": ["Submit request", "提交咨询", "相談を申し込む"],
   "아래 내용이 담긴": ["Your messaging app will open with the text below.", "将打开包含以下内容的", "以下の内容が入った"],
   "문자 앱이 열립니다. '보내기'만 눌러 주세요.": ["Just tap 'Send'.", "短信应用。只需点击\"发送\"。", "メッセージアプリが開きます。「送信」を押すだけです。"],
@@ -330,8 +334,6 @@ const I18N = {
   "가능합니다. 신청서에 '학부모 대리 상담'을 선택해 주세요.": ["Yes. Select 'Parent on behalf of child' on the form.", "可以。请在申请表中选择\"家长代为咨询\"。", "可能です。申込書で「保護者による代理相談」を選択してください。"],
   "수강료는 어떻게 되나요?": ["How much is tuition?", "学费是多少？", "受講料はいくらですか？"],
   "포지션·과목·횟수에 따라 달라 상담 시 안내드립니다. 모든 수업은 개인 레슨으로 진행됩니다.": ["It depends on position, subject and frequency — we'll explain during your consultation. All classes are one-on-one.", "根据方向、科目和课时数不同，咨询时会具体说明。所有课程均为一对一。", "ポジション・科目・回数によって異なるため、相談時にご案内します。すべての授業は個人レッスンです。"],
-  "데뷔가 안 되면 어떻게 되나요?": ["What if my child doesn't debut?", "如果没能出道怎么办？", "デビューできなかったらどうなりますか？"],
-  "데뷔가 전부는 아닙니다. 데뷔가 어려워진 학생은 입시 포지션으로 전환해 실용음악·실용무용 예고·예대로 진학하고 있습니다. 아이의 포지션에 맞는 다음 길을 끝까지 함께 찾습니다.": ["Debut isn't everything. Students for whom debut becomes difficult switch to the Entrance Exam position and go on to applied music and dance arts high schools and colleges. We keep finding the next path that fits your child.", "出道并不是一切。出道困难的学生会转到艺考方向，升入实用音乐·实用舞蹈艺术高中·艺术大学。我们会一直陪孩子找到适合的下一条路。", "デビューがすべてではありません。デビューが難しくなった生徒は受験ポジションに切り替え、実用音楽・実用舞踊の芸術高校・芸術大学に進学しています。お子さまに合う次の道を最後まで一緒に探します。"],
   "어떤 기획사에 추천하나요?": ["Which agencies do you recommend students to?", "会推荐给哪些经纪公司？", "どんな事務所に推薦しますか？"],
   "많은 회사에 보내는 것보다 제대로 된 회사에 보내는 것이 중요하다고 생각합니다. 검증된 기획사에만 추천하며, 학생과 학부모님의 의사를 먼저 확인합니다.": ["We believe the right company matters more than many companies. We recommend only to verified agencies and always confirm with the student and parents first.", "我们认为推荐给靠谱的公司比推荐给很多公司更重要。只推荐给经过验证的经纪公司，并会先确认学生和家长的意愿。", "多くの会社より、きちんとした会社に送ることが大切だと考えています。信頼できる事務所のみに推薦し、生徒と保護者の意思を先に確認します。"],
   "아이의 건강이나 연습 환경도 신경 써 주나요?": ["Do you look after my child's health and practice environment?", "会关注孩子的健康和练习环境吗？", "子どもの健康や練習環境にも気を配ってくれますか？"],
@@ -342,7 +344,7 @@ const I18N = {
   "취미 · 보컬/댄스": ["Hobby · Vocal/Dance", "兴趣 · 声乐/舞蹈", "趣味 · ボーカル/ダンス"],
   "미디 · 피아노 · 작곡": ["MIDI · Piano · Songwriting", "MIDI · 钢琴 · 作曲", "MIDI · ピアノ · 作曲"],
   "오디션 일정": ["Audition schedule", "试镜日程", "オーディション日程"],
-  "사업자등록번호 000-00-00000 · 대표 이로사": ["Business reg. no. 000-00-00000 · CEO Lee Ro-sa", "营业执照号 000-00-00000 · 代表 Lee Ro-sa", "事業者登録番号 000-00-00000 · 代表 イ・ロサ"],
+  "사업자등록번호 192-90-01425 · 대표 이로사": ["Business reg. no. 192-90-01425 · CEO Lee Ro-sa", "营业执照号 192-90-01425 · 代表 Lee Ro-sa", "事業者登録番号 192-90-01425 · 代表 イ・ロサ"],
   "궁금한 게 있나요?": ["Have a question?", "有什么想问的吗？", "気になることはありますか？"],
   "평균 응답 10분 · 무료 레벨 테스트": ["Avg. reply 10 min · Free level test", "平均10分钟回复 · 免费等级测试", "平均返信10分 · 無料レベルテスト"],
   "오늘 하루 보지 않기": ["Don't show today", "今日不再显示", "今日は表示しない"],
@@ -461,6 +463,6 @@ const I18N = {
   "서울특별시 강동구 양재대로 1602, 3층": ["3F, 1602 Yangjae-daero, Gangdong-gu, Seoul","首尔特别市江东区良才大路1602号 3层","ソウル特別市江東区良才大路1602 3階"],
   "서울특별시 강동구 양재대로 1602": ["1602 Yangjae-daero, Gangdong-gu, Seoul","首尔特别市江东区良才大路1602号","ソウル特別市江東区良才大路1602"],
   "'굽은다리사거리' 정류장 하차": ["Get off at Gubeundari Intersection bus stop","在弯桥十字路口站下车","クブンダリ交差点バス停下車"],
-  "월 5~6회 기획사 방문 오디션 · 월말 평가 · 기획사 추천": ["5-6 agency on-site auditions a month · Monthly evaluation · Agency referral", "每月5~6次企划社到校试镜 · 月末评价 · 企划社推荐", "月5~6回の事務所来校オーディション · 月末評価 · 事務所推薦"],
-  "월 5~6회 기획사 방문 오디션, 월말 평가, 기획사 추천으로 이어지는 포지션입니다. <br>보컬 + 댄스 병행이 기본입니다.": ["A position leading to 5-6 agency on-site auditions a month, monthly evaluations and agency referrals. <br>Vocal and dance together is the default.", "每月5~6次企划社到校试镜、月末评价、企划社推荐的方向。<br>声乐与舞蹈并行为基本。", "月5~6回の事務所来校オーディション、月末評価、事務所推薦につながるポジションです。<br>ボーカルとダンスの並行が基本です。"]
+  "월 4~6회 기획사 방문 오디션 · 월말 평가 · 기획사 추천": ["4-6 agency on-site auditions a month · Monthly evaluation · Agency referral", "每月4~6次企划社到校试镜 · 月末评价 · 企划社推荐", "月4~6回の事務所来校オーディション · 月末評価 · 事務所推薦"],
+  "월 4~6회 기획사 방문 오디션, 월말 평가, 기획사 추천으로 이어지는 포지션입니다. <br>보컬 + 댄스 병행이 기본입니다.": ["A position leading to 4-6 agency on-site auditions a month, monthly evaluations and agency referrals. <br>Vocal and dance together is the default.", "每月4~6次企划社到校试镜、月末评价、企划社推荐的方向。<br>声乐与舞蹈并行为基本。", "月4~6回の事務所来校オーディション、月末評価、事務所推薦につながるポジションです。<br>ボーカルとダンスの並行が基本です。"]
 };

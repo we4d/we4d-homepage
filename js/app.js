@@ -327,41 +327,41 @@ function validate(form) {
   });
   return first;
 }
-/* 상담 신청 → 문자(SMS)로 원장 휴대폰에 전달 + (설정 시) 이메일 전송
-   · 휴대폰에서 신청하면 문자 앱이 신청 내용이 채워진 채로 열립니다 → '보내기'만 누르면 됨
-   · PC에서 신청하면 내용을 복사해 문자/카톡으로 보내도록 안내
-   · SITE.formEndpoint(Formspree 등)를 넣으면 이메일로도 자동 전송 */
-function formMessage(form) {
-  const fd = new FormData(form);
-  const fields = fd.getAll('field').join(', ');
-  return [
-    '[WE4D 상담 신청]',
-    `이름: ${fd.get('name')}`,
-    `연락처: ${fd.get('phone')}`,
-    `연령대: ${fd.get('age')}`,
-    `관심 포지션: ${fd.get('track') || '-'}`,
-    fields ? `관심 분야: ${fields}` : null,
-    `연락 희망: ${fd.get('time')}`,
-    fd.get('msg') ? `문의: ${fd.get('msg')}` : null
-  ].filter(Boolean).join('\n');
-}
 /* 신청 즉시 자동 전송 — 메일(SITE.formEndpoint) */
-function mailForm(form) {   // 메일로 보내기 (전송 서비스 주소가 있을 때만)
+async function mailForm(form) {   // 메일로 보내기 (전송 서비스 주소가 있을 때만)
   if (!(SITE.formEndpoint && /^https?:\/\//.test(SITE.formEndpoint))) return false;
   const fd = new FormData(form);
   const title = '[WE4D 상담 신청] ' + (fd.get('name') || '');
   fd.append('subject', title); fd.append('_subject', title);   // 서비스마다 제목 항목 이름이 다르다
   fd.append('_template', 'table');
   if (SITE.formKey) fd.append('access_key', SITE.formKey);   // 키가 필요한 서비스일 때만
-  // 메일 서비스가 40초 넘게 걸릴 때가 있다 → 응답을 기다리지 않고 보내기만 한다
-  // keepalive: 학생이 창을 닫거나 다른 데로 가도 전송은 끝까지 간다
-  fetch(SITE.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, keepalive: true })
-    .then(r => r.json().catch(() => null))
-    .then(j => { if (j && !/^true$/i.test(String(j.success))) console.warn('form endpoint:', j.message); })
-    .catch(e => console.warn('form endpoint error', e));
-  return true;
+  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 70000);   // 메일 서비스가 41초 걸린 적이 있다 (12/16 측정)
+  try {
+    const r = await fetch(SITE.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ctrl.signal, keepalive: true });   // 창을 닫아도 전송은 끝까지
+    const j = await r.json().catch(() => null);   // 200 으로 오면서 success:false 인 경우가 있다 (미승인 등)
+    if (j && !/^(true)$/i.test(String(j.success))) { console.warn('form endpoint:', j.message); return false; }
+    return r.ok;
+  } catch (e) { console.warn('form endpoint error', e); return false; }
+  finally { clearTimeout(t); }
 }
-const sendForm = (kind, form) => mailForm(form);
+/* 상담 신청 저장 (Supabase) → 학원 컴퓨터가 5분마다 확인해 원장님 휴대폰으로 문자 발송 (홍보/AI오피스/sms_watch.ps1) */
+async function saveConsult(form) {
+  const k = 'sb_publishable_P8tAXBwa3jNNbLduZ8LRhA_LrK4Gt8-';   // 공개용 키 (jindan 페이지와 같음)
+  const fd = new FormData(form), ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 8000);
+  const detail = [fd.getAll('field').join(', '), fd.get('time') && fd.get('time') !== '언제든 괜찮아요' ? '희망 ' + fd.get('time') : '', (fd.get('msg') || '').trim()].filter(Boolean).join(' / ');
+  try {
+    const r = await fetch('https://zpcksmdjcxcptdlxslwz.supabase.co/rest/v1/rpc/consult_apply', {
+      method: 'POST', signal: ctrl.signal, headers: { apikey: k, Authorization: 'Bearer ' + k, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ p_name: fd.get('name').trim(), p_phone: fd.get('phone').trim(), p_age: fd.get('age'), p_track: fd.get('track'), p_detail: detail.slice(0, 1000), p_agreed: !!fd.get('consent') })
+    });
+    return r.ok && (await r.json()) === 'ok';
+  } catch (e) { console.warn('consult save error', e); return false; }
+  finally { clearTimeout(t); }
+}
+async function sendForm(kind, form) {
+  const mail = mailForm(form);   // 메일은 느릴 수 있어 기다리지 않는다
+  return (await saveConsult(form)) || mail;   // 저장이 안 됐을 때만 메일 결과를 기다린다
+}
 $('#consultForm').addEventListener('submit', async e => {
   e.preventDefault();
   const miss = validate(e.target);
@@ -371,17 +371,16 @@ $('#consultForm').addEventListener('submit', async e => {
     (miss.matches('input,select,textarea') ? miss : miss.querySelector('input,select,textarea'))?.focus({ preventScroll: true });
     return;
   }
-  const msg = formMessage(e.target);
-  const copy = () => { try { navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {}); } catch (_) {} };
-  copy();   // 전송이 실패했을 때를 대비해 미리 복사해 둔다
-  const done = $('#consultDone');
-  const sent = sendForm('consult', e.target);   // 기다리지 않는다 → 누르는 즉시 완료 화면
+  const done = $('#consultDone'), btn = e.target.querySelector('button[type=submit]');
+  btn.disabled = true; btn.style.opacity = '.6';
+  let sent = false;
+  try { sent = await sendForm('consult', e.target); }
+  finally { btn.disabled = false; btn.style.opacity = ''; }   // 무슨 일이 있어도 버튼은 다시 살린다
+  $('#doneTitle').textContent = sent ? '신청 완료' : '전송이 안 되었습니다';
   $('#doneLead').innerHTML = sent
-    ? '<b>신청이 접수되었습니다.</b><br>영업일 기준 24시간 내 담당 트레이너가 연락드립니다.'
-    : '<span class="done-steps">전송이 잠시 안 되고 있습니다. 신청 내용은 <b>복사해 두었습니다.</b><br>'
-      + '<b>① 아래 \'네이버 톡톡으로 보내기\'</b> → <b>② 대화창에 붙여넣기</b> → <b>③ 보내기</b></span>';
-  const talk = $('#doneTalk');
-  if (talk) { talk.style.display = sent ? 'none' : ''; talk.onclick = copy; }
+    ? '<b>상담 신청이 접수되었습니다.</b>'
+    : '잠시 연결이 원활하지 않습니다.<br><b>아래 버튼으로 전화해 주시면</b> 바로 상담해 드립니다.';
+  $('#consultDone .done-actions').style.display = sent ? 'none' : '';   // 전화 버튼은 전송이 안 됐을 때만
   const hint = $('#doneHint'); if (hint) hint.style.display = sent ? '' : 'none';
   e.target.style.display = 'none'; done.classList.add('on'); window.scrollTo({ top: 0, behavior: 'smooth' });
 });
