@@ -346,21 +346,20 @@ function formMessage(form) {
   ].filter(Boolean).join('\n');
 }
 /* 신청 즉시 자동 전송 — 메일(SITE.formEndpoint) */
-async function mailForm(form) {   // 메일로 보내기 (전송 서비스 주소가 있을 때만)
+function mailForm(form) {   // 메일로 보내기 (전송 서비스 주소가 있을 때만)
   if (!(SITE.formEndpoint && /^https?:\/\//.test(SITE.formEndpoint))) return false;
   const fd = new FormData(form);
   const title = '[WE4D 상담 신청] ' + (fd.get('name') || '');
   fd.append('subject', title); fd.append('_subject', title);   // 서비스마다 제목 항목 이름이 다르다
   fd.append('_template', 'table');
   if (SITE.formKey) fd.append('access_key', SITE.formKey);   // 키가 필요한 서비스일 때만
-  const ctrl = new AbortController(), t = setTimeout(() => ctrl.abort(), 15000);   // 응답이 없으면 15초에 포기 (화면이 멈추지 않게)
-  try {
-    const r = await fetch(SITE.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ctrl.signal });
-    const j = await r.json().catch(() => null);   // 200 으로 오면서 success:false 인 경우가 있다 (미승인 등)
-    if (j && !/^(true)$/i.test(String(j.success))) { console.warn('form endpoint:', j.message); return false; }
-    return r.ok;
-  } catch (e) { console.warn('form endpoint error', e); return false; }
-  finally { clearTimeout(t); }
+  // 메일 서비스가 40초 넘게 걸릴 때가 있다 → 응답을 기다리지 않고 보내기만 한다
+  // keepalive: 학생이 창을 닫거나 다른 데로 가도 전송은 끝까지 간다
+  fetch(SITE.formEndpoint, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, keepalive: true })
+    .then(r => r.json().catch(() => null))
+    .then(j => { if (j && !/^true$/i.test(String(j.success))) console.warn('form endpoint:', j.message); })
+    .catch(e => console.warn('form endpoint error', e));
+  return true;
 }
 const sendForm = (kind, form) => mailForm(form);
 $('#consultForm').addEventListener('submit', async e => {
@@ -375,11 +374,8 @@ $('#consultForm').addEventListener('submit', async e => {
   const msg = formMessage(e.target);
   const copy = () => { try { navigator.clipboard && navigator.clipboard.writeText(msg).catch(() => {}); } catch (_) {} };
   copy();   // 전송이 실패했을 때를 대비해 미리 복사해 둔다
-  const done = $('#consultDone'), btn = e.target.querySelector('button[type=submit]');
-  btn.disabled = true; btn.style.opacity = '.6';
-  let sent = false;
-  try { sent = await sendForm('consult', e.target); }
-  finally { btn.disabled = false; btn.style.opacity = ''; }   // 무슨 일이 있어도 버튼은 다시 살린다
+  const done = $('#consultDone');
+  const sent = sendForm('consult', e.target);   // 기다리지 않는다 → 누르는 즉시 완료 화면
   $('#doneLead').innerHTML = sent
     ? '<b>신청이 접수되었습니다.</b><br>영업일 기준 24시간 내 담당 트레이너가 연락드립니다.'
     : '<span class="done-steps">전송이 잠시 안 되고 있습니다. 신청 내용은 <b>복사해 두었습니다.</b><br>'
