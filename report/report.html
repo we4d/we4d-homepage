@@ -170,6 +170,74 @@ textarea.input{resize:vertical; min-height:88px}
 
 /* ---------- 리포트 문서 ---------- */
 .doc{background:var(--surface); border:1px solid var(--line-2); border-radius:20px; overflow:hidden; box-shadow:var(--shadow)}
+/* 한 장 카드: 이미지가 늘 같게 나오도록 밝은 색 고정 */
+.rc{--k:#1A1720; --k2:#5E576D; --k3:#9890A9; --ln:#E7E1F4; --v:#6E5AAE; --vd:#402F72; --vs:#F1EDFC; --am:#C08A25; --ro:#B54D67;
+  width:100%; max-width:540px; margin:0 auto; background:#fff; color:var(--k); border-radius:22px; overflow:hidden;
+  border:1px solid var(--ln); box-shadow:var(--shadow); font-family:var(--sans); line-height:1.55}
+.rc .logo{filter:none!important}
+.rc-head{padding:22px 24px 18px; background:linear-gradient(160deg,#F4F0FD 0%,#FFFFFF 70%); border-bottom:1px solid var(--ln)}
+.rc-top{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.rc-top span{font-family:var(--display); font-size:10.5px; font-weight:700; letter-spacing:.18em; color:var(--v)}
+.rc-name{margin-top:14px; font-size:15px; color:var(--k2)}
+.rc-name b{font-family:var(--display); font-size:30px; font-weight:800; letter-spacing:-.03em; color:var(--k); margin-right:2px}
+.rc-sub{margin-top:2px; font-size:12.5px; color:var(--k2)}
+.rc-body{padding:14px 16px 6px; display:flex; flex-direction:column; gap:12px}
+.rc-row{display:grid; grid-template-columns:150px 1fr; gap:12px}
+.rc-box{border:1px solid var(--ln); border-radius:16px; padding:13px 14px; background:#fff}
+.rc-t{font-size:11.5px; font-weight:800; letter-spacing:.04em; color:var(--vd); margin-bottom:8px}
+.rc-ring{position:relative; width:86px; height:86px; margin:2px auto 6px}
+.rc-ring svg{width:86px; height:86px}
+.rc-ring div{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:12px; color:var(--k2)}
+.rc-ring b{font-family:var(--display); font-size:24px; font-weight:800; color:var(--k)}
+.rc-donut-bg{fill:none; stroke:var(--vs); stroke-width:9}
+.rc-donut-fg{fill:none; stroke:var(--v); stroke-width:9; stroke-linecap:round}
+.rc-cnt{display:flex; flex-direction:column; gap:2px; font-size:11.5px; color:var(--k2); align-items:center}
+.rc-cnt i{display:inline-block; width:7px; height:7px; border-radius:50%; margin-right:5px; vertical-align:1px}
+.rc-cnt i.p,.rc-d.p{background:var(--v)} .rc-cnt i.l,.rc-d.l{background:var(--am)} .rc-cnt i.a,.rc-d.a{background:var(--ro)}
+.rc-cal{display:grid; grid-template-columns:repeat(7,1fr); gap:3px; font-style:normal}
+.rc-cal i{font-style:normal; text-align:center; font-size:10px; line-height:20px; height:20px; border-radius:6px; color:var(--k3)}
+.rc-cal .rc-wk{font-weight:700; color:var(--k2)} .rc-cal .rc-wk.sun{color:var(--ro)}
+.rc-cal .rc-d{background:#F7F5FB}
+.rc-cal .rc-d.p{background:var(--v)} .rc-cal .rc-d.l{background:var(--am)} .rc-cal .rc-d.a{background:var(--ro)}
+.rc-cal .rc-d.p,.rc-cal .rc-d.l,.rc-cal .rc-d.a{color:#fff; font-weight:700}
+.rc-skill-in{display:grid; grid-template-columns:1fr 150px; gap:8px; align-items:center}
+.rc-radar{width:100%; max-width:250px; display:block; margin:0 auto}
+.rc-web{fill:none; stroke:var(--ln); stroke-width:1}
+.rc-web.o{fill:#FBFAFE}
+.rc-axis{stroke:var(--ln); stroke-width:1}
+.rc-area{fill:rgba(110,90,174,.22); stroke:var(--v); stroke-width:2; stroke-linejoin:round}
+.rc-dot{fill:var(--v)}
+.rc-lab{font-size:11px; font-weight:700; fill:var(--k2); font-family:var(--sans)}
+.rc-grades{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+.rc-grades li{display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:12.5px; padding-bottom:5px; border-bottom:1px dashed var(--ln)}
+.rc-grades b{font-size:11.5px; padding:2px 8px; border-radius:999px; background:var(--vs); color:var(--v); white-space:nowrap}
+.rc-grades b.g5,.rc-grades b.g4{background:var(--v); color:#fff}
+.rc-grades b.g1,.rc-grades b.g2{background:#FBEDF1; color:var(--ro)}
+.rc-bars{display:flex; flex-direction:column; gap:10px}
+.rc-bar{display:grid; grid-template-columns:54px 1fr; gap:4px 8px; font-size:12px; align-items:center}
+.rc-bar b{height:9px; border-radius:9px; background:var(--vs); overflow:hidden} .rc-bar b i{display:block; height:100%; background:var(--v); border-radius:9px}
+.rc-bar em{grid-column:2; font-style:normal; font-size:11px; color:var(--k3)}
+.rc-fb + .rc-fb{margin-top:10px; padding-top:10px; border-top:1px dashed var(--ln)}
+.rc-fb-h{display:flex; align-items:baseline; gap:8px; margin-bottom:3px}
+.rc-fb-h b{font-size:13.5px; font-weight:800; color:var(--vd)}
+.rc-fb-h span{font-size:11px; color:var(--k3)}
+.rc-fb p{margin:0; font-size:12.5px; color:var(--k2); white-space:pre-wrap; word-break:keep-all}
+.rc-foot{display:flex; justify-content:space-between; padding:10px 20px 14px; font-size:10.5px; color:var(--k3); letter-spacing:.04em}
+.rc-tools{display:flex; gap:8px; margin:12px auto 0; max-width:540px}
+/* 휴대폰: 세로로 늘어지지 않게 나란히 두고 작게 (스크롤 없이 한눈에) */
+@media (max-width:420px){
+  .rc-head{padding:16px 16px 13px} .rc-name{margin-top:10px} .rc-name b{font-size:25px}
+  .rc-body{padding:10px 10px 4px; gap:9px} .rc-box{padding:10px; border-radius:13px}
+  .rc-row{grid-template-columns:96px 1fr; gap:8px}
+  .rc-ring,.rc-ring svg{width:66px; height:66px} .rc-ring b{font-size:19px} .rc-cnt{font-size:10.5px}
+  .rc-cal{gap:2px} .rc-cal i{font-size:9px; line-height:17px; height:17px; border-radius:5px}
+  .rc-skill-in{grid-template-columns:1fr 112px; gap:4px} .rc-grades li{font-size:11.5px} .rc-grades b{font-size:10.5px; padding:1px 6px}
+  .rc-fb p{font-size:12px}
+}
+/* 피드백이 길 때: 실력 평가 그림·출석을 작게 (rc-sm 조금, rc-xs 더) */
+.rc-sm .rc-radar{max-width:190px} .rc-sm .rc-skill{padding-top:9px; padding-bottom:9px}
+.rc-xs .rc-radar{max-width:150px} .rc-xs .rc-skill{padding-top:8px; padding-bottom:8px} .rc-xs .rc-grades{gap:3px} .rc-xs .rc-grades li{padding-bottom:3px}
+.rc-xs .rc-ring,.rc-xs .rc-ring svg{width:64px; height:64px} .rc-xs .rc-ring b{font-size:18px} .rc-xs .rc-cal i{line-height:16px; height:16px}
 .doc-cover{
   padding:26px 22px 24px;
   background:
@@ -424,7 +492,7 @@ var BLOCK_TYPES = {
   link:    {label:"연습 영상 · 자료", kind:"Link", desc:"영상·악보 등 참고 링크", titleLabel:"자료명", ph:"이번 달 레슨 영상", textPh:""},
   notice:  {label:"학원 안내",   kind:"Notice", desc:"휴원일·특강 등 공지사항", titleLabel:"제목", ph:"12월 일정 안내", textPh:"휴원일, 특강 일정 등을 적어 주세요."}
 };
-var TYPE_ORDER = ["lesson","practice","eval","link","notice"];   // 총평(overall)은 원장 지시로 뺌 — 예전 리포트 표시용으로 BLOCK_TYPES에는 남김
+var TYPE_ORDER = ["lesson"];   // 리포트는 과목별 레슨 코멘트만 (총평·연습 과제·평가·영상·안내는 원장 지시로 뺌 — 예전 리포트 표시용으로 BLOCK_TYPES에는 남김)
 
 var LS_A = "weford.academy.v2", LS_R = "weford.reports.v2", LS_S = "weford.students.v2";
 var state = {screen:"home", id:null, sid:null, shared:null, addOpen:false, qty:3};
@@ -682,6 +750,94 @@ function renderDoc(ac, r){
   +     skillsInner(r,false)+'</div>' : '')
   +   r.blocks.map(renderBlockView).join("")
   + '</div></article>';
+}
+
+/* ---------- 한 장 카드 (학부모님이 스크롤 없이 한눈에 / 이미지로 저장해 보내기) ----------
+   이미지가 늘 같게 나오도록 다크 모드와 상관없이 밝은 색으로 고정 (.rc 안에서만 쓰는 색) */
+function radarSVG(skills){
+  var n = skills.length, S = 220, c = S/2, R = 78, pt = function(i, v){
+    var a = -Math.PI/2 + i*2*Math.PI/n; return [c + Math.cos(a)*R*v/5, c + Math.sin(a)*R*v/5];
+  };
+  var rings = [5,4,3,2,1].map(function(v){   // 바깥(채움)부터 그려야 안쪽 선이 가려지지 않음
+    return '<polygon points="'+skills.map(function(_, i){ return pt(i, v).join(","); }).join(" ")+'" class="rc-web'+(v===5?" o":"")+'"/>';
+  }).join("");
+  var axes = skills.map(function(_, i){ var p = pt(i, 5); return '<line x1="'+c+'" y1="'+c+'" x2="'+p[0]+'" y2="'+p[1]+'" class="rc-axis"/>'; }).join("");
+  var area = '<polygon points="'+skills.map(function(k, i){ return pt(i, k.level||0).join(","); }).join(" ")+'" class="rc-area"/>';
+  var dots = skills.map(function(k, i){ var p = pt(i, k.level||0); return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.2" class="rc-dot"/>'; }).join("");
+  var labels = skills.map(function(k, i){
+    var a = -Math.PI/2 + i*2*Math.PI/n, x = c + Math.cos(a)*(R+18), y = c + Math.sin(a)*(R+18);
+    var anc = Math.abs(Math.cos(a)) < .3 ? "middle" : (Math.cos(a) > 0 ? "start" : "end");
+    return '<text x="'+x+'" y="'+(y+4)+'" text-anchor="'+anc+'" class="rc-lab">'+esc(k.name||"과목")+'</text>';
+  }).join("");
+  return '<svg viewBox="-30 -6 '+(S+60)+' '+(S+12)+'" class="rc-radar" role="img" aria-label="실력 평가 그래프">'+rings+axes+area+dots+labels+'</svg>';
+}
+function renderCard(ac, r){
+  var s = attStats(r), mm = String(r.m).padStart(2,"0");
+  var skills = (r.skills||[]).filter(function(k){ return String(k.name||"").trim(); });
+  // 출석 고리
+  var C = 2*Math.PI*30, ring = '<svg viewBox="0 0 76 76" class="rc-donut"><circle cx="38" cy="38" r="30" class="rc-donut-bg"/>'
+    + '<circle cx="38" cy="38" r="30" class="rc-donut-fg" stroke-dasharray="'+(C*s.rate/100)+' '+C+'" transform="rotate(-90 38 38)"/></svg>';
+  // 작은 달력
+  var first = new Date(r.y, r.m-1, 1).getDay(), days = new Date(r.y, r.m, 0).getDate(), cal = "";
+  for(var w=0; w<7; w++) cal += '<i class="rc-wk'+(w===0?" sun":"")+'">'+WEEK[w]+'</i>';
+  for(var i=0; i<first; i++) cal += '<i></i>';
+  for(var d=1; d<=days; d++) cal += '<i class="rc-d '+(r.att[d]||"")+'">'+d+'</i>';
+  // 실력 평가: 과목 3개 이상이면 레이더, 아니면 막대
+  var chart = !skills.length ? '' : skills.length >= 3 ? radarSVG(skills)
+    : '<div class="rc-bars">'+skills.map(function(k){
+        return '<div class="rc-bar"><span>'+esc(k.name)+'</span><b><i style="width:'+((k.level||0)*20)+'%"></i></b><em>'+GRADES[k.level||0]+'</em></div>';
+      }).join("")+'</div>';
+  var grades = skills.map(function(k){ return '<li><span>'+esc(k.name)+'</span><b class="g'+(k.level||0)+'">'+(GRADES[k.level||0]||"")+'</b></li>'; }).join("");
+  var lessons = (r.blocks||[]).filter(function(b){ return b.type==="lesson" && String(b.text||"").trim(); });
+  // 카드에는 과목별 트레이너 피드백만 (원장 지시: 월말평가·영상·연습 과제·안내는 넣지 않음)
+  var fb = function(b){
+    return '<div class="rc-fb"><div class="rc-fb-h"><b>'+esc(b.title||"과목")+'</b>'
+      + (b.by ? '<span>'+esc(b.by)+' 트레이너</span>' : '')+'</div><p>'+esc(b.text)+'</p></div>';
+  };
+  var tn = trainerNames(r);
+  // 피드백이 길면 위쪽 그림(실력 평가·출석)을 작게 해서 한 장에 들어가게: 글자 수 300자 넘으면 작게, 600자 넘으면 더 작게
+  var textLen = lessons.reduce(function(n, b){ return n + String(b.text||"").length; }, 0);
+  var fit = textLen > 600 ? " rc-xs" : textLen > 300 ? " rc-sm" : "";
+  return '<div class="rc'+fit+'" id="rcard">'
+  + '<div class="rc-head">'
+  +   '<div class="rc-top">'+markHTML(ac, 22)+'<span>'+r.y+'.'+mm+' MONTHLY REPORT</span></div>'
+  +   '<div class="rc-name"><b>'+esc(r.student.name||"학생")+'</b> 학생</div>'
+  +   '<div class="rc-sub">'+esc([r.student.klass, tn ? "담당 "+tn+" 트레이너" : ""].filter(Boolean).join(" · "))+'</div>'
+  + '</div>'
+  + '<div class="rc-body">'
+  +   '<div class="rc-row">'
+  +     '<div class="rc-box rc-att"><div class="rc-t">'+r.m+'월 출석</div>'
+  +       '<div class="rc-ring">'+ring+'<div><b>'+s.rate+'</b>%</div></div>'
+  +       '<div class="rc-cnt"><span><i class="p"></i>출석 '+s.p+'</span><span><i class="l"></i>지각 '+s.l+'</span><span><i class="a"></i>결석 '+s.a+'</span></div></div>'
+  +     '<div class="rc-box rc-calbox"><div class="rc-t">출석 달력</div><div class="rc-cal">'+cal+'</div></div>'
+  +   '</div>'
+  +   (skills.length ? '<div class="rc-box rc-skill"><div class="rc-t">실력 평가</div><div class="rc-skill-in">'+chart+'<ul class="rc-grades">'+grades+'</ul></div></div>' : '')
+  +   (lessons.length ? '<div class="rc-box"><div class="rc-t">트레이너 피드백</div>'+lessons.map(fb).join("")+'</div>' : '')
+  + '</div>'
+  + '<div class="rc-foot"><span>'+esc(ac.name||"위포드")+(ac.contact ? ' · '+esc(ac.contact) : '')+'</span><span>'+esc(ac.mark||"WE4D")+'</span></div>'
+  + '</div>';
+}
+// 카드를 이미지(PNG)로: 휴대폰은 공유 창(카톡·사진 저장), PC는 파일 다운로드
+function saveCardImage(r){
+  var el = document.getElementById("rcard"); if(!el) return;
+  var name = "위포드_"+(r.student.name||"학생")+"_"+r.y+"-"+String(r.m).padStart(2,"0")+".png";
+  var go = function(){
+    toast("이미지를 만드는 중…");
+    window.html2canvas(el, {scale:2, backgroundColor:"#ffffff", useCORS:true}).then(function(cv){
+      cv.toBlob(function(blob){
+        var file = new File([blob], name, {type:"image/png"});
+        if(navigator.canShare && navigator.canShare({files:[file]}) && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent))
+          return navigator.share({files:[file], title:name}).catch(function(){});
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove(); toast("이미지를 저장했습니다");
+      }, "image/png");
+    }, function(){ toast("이미지를 만들지 못했습니다. 화면을 캡처해 주세요"); });
+  };
+  if(window.html2canvas) return go();
+  var sc = document.createElement("script");
+  sc.src = "https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js";
+  sc.onload = go; sc.onerror = function(){ toast("이미지 도구를 불러오지 못했습니다. 화면을 캡처해 주세요"); };
+  document.head.appendChild(sc);
 }
 
 /* ---------- 화면 ---------- */
@@ -1126,8 +1282,9 @@ function renderPreview(){
   +       '<li>카카오톡 대화방이나 문자에 붙여넣고 보냅니다.</li>'
   +       '<li>학부모님은 가입·설치 없이 링크를 눌러 아래 화면 그대로 보게 됩니다.</li></ol>'
   +   '</div>'
-  +   '<div class="section-head"><h2>학부모님이 보게 될 화면</h2></div>'
-  +   renderDoc(academy, r)
+  +   '<div class="section-head"><h2>한 장 리포트</h2><span class="spacer"></span><span class="dim" style="font-size:12.5px">학부모님이 링크를 열면 이 카드가 보입니다</span></div>'
+  +   renderCard(academy, r)
+  +   '<div class="rc-tools"><button type="button" class="btn btn-primary" style="flex:1" data-act="saveimg">이미지로 저장 (카톡·문자에 사진으로 보내기)</button></div>'
   + '</div>'
   + footnote();
   buildLink(r);
@@ -1137,7 +1294,8 @@ function renderShared(){
   var d = state.shared, ac = d.academy;
   document.getElementById("app").innerHTML =
     '<div style="height:18px"></div>'
-  + renderDoc(ac, d.report)
+  // 학부모님은 한 장 카드를 먼저 보고, 자세한 내용은 펼쳐서 봄
+  + renderCard(ac, d.report)
   + '<div class="footnote">'+lockup(ac,15)
   +   '<p>'+(ac.contact ? esc(ac.contact)+'<br>' : '')
   +   '이 리포트는 담당 트레이너가 작성해 보내드린 것입니다.</p></div>';
@@ -1729,6 +1887,7 @@ document.addEventListener("click", function(ev){
         navigator.share({title:((findReport()||{student:{}}).student.name||"학생")+" 학습 리포트", url:currentLink}).catch(function(){});
       } else copyLink();
       break;
+    case "saveimg": { var ri = findReport(); if(ri) saveCardImage(ri); break; }
     case "sms": {
       // 카톡이 안 되는 학부모님용: 휴대폰은 문자 앱을 내용이 채워진 채로 열고(받는 사람만 고르면 됨), PC는 내용을 복사
       if(!currentLink) { toast("링크를 만드는 중입니다"); break; }
